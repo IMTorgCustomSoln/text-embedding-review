@@ -1,0 +1,22 @@
+[project]
+name = "mit-ai-products"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fpdf>=1.7.2",
+    "pandas>=2.3.3",
+    "plotnine>=0.15.2",
+    "pypdf>=6.4.1",
+    "wonderwords>=3.0.1",
+    "wtpsplit>=2.1.7",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["/workspaces/mit-ai-products"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
