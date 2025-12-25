@@ -32,17 +32,16 @@ def create_similarity_graph(similarities, filename=None):
     """
     if not filename:
         filename = f'{dt.datetime.now()}.png' 
-    data = pd.DataFrame({
-        'index': range(len(similarities)),
-        'value': similarities
-        })
+    data = pd.DataFrame(similarities)
+    data.reset_index(inplace=True)
+    data_stack = pd.melt(data, id_vars=['index'], value_vars=data.columns[1:] )
     scatter_plot = (
-       ggplot(data, aes(x='index', y='value')) +
-       geom_point(color='steelblue', size=3) +
-       labs(x='Index', y='Value', title='Time Series Scatter Plot') +
-       ylim(-1, 1) +
-       xlim(0, 50) + 
-       theme_minimal()
+        ggplot(data_stack, aes(x='index', y='value', color='variable')) + 
+        geom_point() + #color='steelblue', size=3) +
+        labs(x='Index', y='Value', title='Time Series Scatter Plot') +
+        ylim(-1, 1) +
+        xlim(0, 20) + 
+        theme_minimal()
     )
     try:
         scatter_plot.save(

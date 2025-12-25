@@ -1,3 +1,22 @@
+''''
+
+
+
+
+Sentence embedding methods (least to most popular):
+* Static Word Vector Aggregation (Word2Vec / GloVe) - Involves taking pre-trained word vectors (like GloVe or FastText) and performing a simple operation like Mean or Max Pooling
+* Classical Weighted Averaging (TF-IDF / BM25) - A non-neural approach that calculates a vector based on term frequency and importance
+* LLM-derived Embeddings - A surging 2025 trend where full Large Language Models (like Qwen, Llama, or Mistral) are used as backbones for embeddings. Examples: Qwen3-Embedding-8B, llama-embed-nemotron-8b
+* Universal Sentence Encoder (USE) - Developed by Google, this model uses a transformer-based encoder or a Deep Averaging Network (DAN). 
+* Sentence-Transformers (SBERT) - A specific framework that fine-tunes Siamese BERT networks for semantic search. Key Examples: all-MiniLM-L6-v2, multi-qa-mpnet-base-dot-v1
+* Transformer-based Models (Bi-Encoders) - These models use a transformer backbone (like BERT, RoBERTa, or specialized LLMs) to generate high-dimensional vectors.  Pooling Strategy: Typically use Mean Pooling (averaging all token embeddings) or the [CLS] token representation.  Examples: OpenAI's text-embedding-3, BAAI's BGE-M3, and Microsoft's E5 series.
+
+
+'''
+
+
+
+
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
@@ -79,4 +98,37 @@ def attention_pooling(text_list, verbose=False):
             print(sentence_embedding[0][:10])
         embeddings.append(sentence_embedding)
 
+    return embeddings
+
+
+
+
+
+
+
+
+
+from langchain_huggingface import HuggingFaceEmbeddings
+
+def static_word_aggregation(text_list, type='max'):
+    """
+    Calculates a sentence embedding using max pooling on a list of item embeddings.
+    Args:
+        embeddings_list (list): A list of word/token embeddings (e.g., [np.array, np.array, ...])
+    Returns:
+        np.ndarray: A single vector representing the max-pooled sentence embedding.
+    """
+    method_map = {
+        'max': torch.max,
+        'mean': torch.mean,
+    }
+    embeddings_model = HuggingFaceEmbeddings(model="all-MiniLM-L6-v2")
+    embeddings = []
+    for text in text_list:
+        embeddings_matrix = embeddings_model.embed_documents([text])
+        # Perform max pooling across the sequence dimension (axis 0)
+        # This takes the maximum value for each feature dimension.
+        #text_embedding, indices = method_map[type](torch.FloatTensor(embeddings_matrix), axis=0)
+        text_embedding = torch.FloatTensor(embeddings_matrix)
+        embeddings.append(text_embedding)
     return embeddings

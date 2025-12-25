@@ -1,3 +1,7 @@
+
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+import tiktoken
+
 from pypdf import PdfReader
 from wtpsplit import SaT
 from wonderwords import RandomSentence
@@ -6,7 +10,9 @@ from fpdf import FPDF
 from pathlib import Path
 
 
+
 sat = SaT("sat-3l")
+
 
 class Doc:
     def __init__(self, filepath):
@@ -22,6 +28,14 @@ class Doc:
             text = page.extract_text()
             pages.append(text)
         self.pages = pages
+        self.text_splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(
+            encoding_name="cl100k_base",
+            separators=["\n\n", "\n", ". ", "! ", "? ", " ", ""],
+            chunk_size=50, 
+            chunk_overlap=10,
+            add_start_index=True,
+            is_separator_regex=False 
+            )
 
     def get_metadata(self):
         return self.metadata
@@ -34,9 +48,10 @@ class Doc:
         else:
             pages = self.pages
         for page in pages:
-            clean_page = clean_text(page)
-            sentences = [sent for sent in sat.split(clean_page) if len(sent) > 0]
-            text.extend(sentences)
+            #clean_page = clean_text(page)
+            text_chunks = self.text_splitter.split_text(page)
+            #sentences = [sent for sent in sat.split(clean_page) if len(sent) > 0]
+            text.extend(text_chunks)
         return text
 
 

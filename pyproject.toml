@@ -5,16 +5,25 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "en-core-web-sm",
     "fpdf>=1.7.2",
+    "langchain-huggingface>=1.2.0",
+    "langchain-text-splitters>=1.1.0",
     "pandas>=2.3.3",
     "plotnine>=0.15.2",
     "pypdf>=6.4.1",
+    "sentence-transformers>=5.2.0",
+    "spacy>=3.8.11",
+    "tiktoken>=0.12.0",
     "wonderwords>=3.0.1",
     "wtpsplit>=2.1.7",
 ]
 
 [tool.pytest.ini_options]
 pythonpath = ["/workspaces/mit-ai-products"]
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0.tar.gz" }
 
 [dependency-groups]
 dev = [
