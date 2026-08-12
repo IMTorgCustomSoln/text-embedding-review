@@ -6,7 +6,7 @@ from .metrics import (
     get_sequential_cosine_similarity_between_embeddings, 
     create_similarity_graph
 )
-from .doc import Doc
+from ..doc import Doc
 
 from pathlib import Path
 import pickle

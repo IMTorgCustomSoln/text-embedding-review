@@ -1,5 +1,6 @@
 
-from src.workflow import workflow
+#from src.embeddings.workflow import workflow
+from src.causal.workflow import workflow
 
 
 def main():

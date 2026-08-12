@@ -1,5 +1,5 @@
 
-from src.workflow import workflow
+from src.embeddings.workflow import workflow
 
 
 def test_main():
