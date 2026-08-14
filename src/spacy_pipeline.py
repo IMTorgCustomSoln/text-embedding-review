@@ -1,4 +1,4 @@
-import xml.etree.ElementTree as ET
+
 import spacy
 from typing import List, Dict, Any, Set
 
@@ -76,60 +76,3 @@ class ModalityFilterComponent:
         # Simple heuristic: look for modal auxiliaries near the relation
         # For this demo, we assume academic consensus and keep verified chains
         return context
-
-
-# =====================================================================
-# XML GENERATOR & PIPELINE RUNNER
-# =====================================================================
-
-class KnowledgeGraphXMLGenerator:
-    """Compiles the finalized context pipeline data into structured XML."""
-    @staticmethod
-    def generate(context: PipelineContext) -> ET.Element:
-        root = ET.Element("CausalKnowledgeGraph")
-        
-        # Build Entities Section
-        entities_elem = ET.SubElement(root, "Entities")
-        for entity in sorted(context.entities):
-            ET.SubElement(entities_elem, "Entity", id=entity.replace(" ", "_"), label=entity)
-            
-        # Build Causal Chains Section
-        relations_elem = ET.SubElement(root, "CausalChains")
-        for rel in context.relations:
-            relation_elem = ET.SubElement(relations_elem, "Chain")
-            ET.SubElement(relation_elem, "Cause").text = rel["source"]
-            ET.SubElement(relation_elem, "Mechanism").text = rel["type"]
-            ET.SubElement(relation_elem, "Effect").text = rel["target"]
-            
-        return root
-
-
-# =====================================================================
-# EXECUTION
-# =====================================================================
-if __name__ == "__main__":
-    academic_text = "The OPEC oil price increases caused the 1970s inflation. This shock led to a severe recession in the US."
-    
-    # 1. Initialize Context
-    context = PipelineContext(academic_text)
-    
-    # 2. Define the Pipeline (Easily add, comment out, or rearrange lines here)
-    pipeline = [
-        DocumentChunkerComponent(),
-        CoreferenceResolverComponent(),
-        EntityExtractorComponent(),
-        CausalRelationExtractorComponent(),
-        ModalityFilterComponent()
-    ]
-    
-    # 3. Execute Pipeline
-    for component in pipeline:
-        context = component.process(context)
-        
-    # 4. Export to XML
-    xml_root = KnowledgeGraphXMLGenerator.generate(context)
-    tree = ET.ElementTree(xml_root)
-    ET.indent(tree, space="  ")
-    
-    # Print Output
-    print(ET.tostring(xml_root, encoding="utf-8").decode("utf-8"))

@@ -10,7 +10,6 @@ from src import utils
 import fitz
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
-import triplet_extract
 
 import spacy
 
@@ -244,7 +243,6 @@ class Doc:
         # def get_embeddings() to return chunk-embeddings from db
         self._is_loaded = True
 
-
     def get_text(self, pages=[]):
         #TODO:adapt for page-by-page extract
         all_text = ''
@@ -255,17 +253,6 @@ class Doc:
             for page in pages:
                 all_text += self.pages[page]
         return all_text
-
-    def get_triples(self, pages=[]):
-        """Get subject-verb-object triples."""
-        text = self.get_text(pages)
-        triplets = triplet_extract.extract(text)
-        return triplets
-
-
-
-
-
 
     def to_textfile(self, filepath):
         """Save document text to file."""

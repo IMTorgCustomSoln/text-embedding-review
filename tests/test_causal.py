@@ -11,11 +11,10 @@ def test_causal():
     text_filepath = './data/econ/simple.txt'
     doc = Doc(filepath=text_filepath)
     doc.load()
-    triplets = doc.get_triples()
-    assert len(triplets) == 2
-    kg = kg_factory.build(triplets)
+    text = doc.get_text()
+    kg = kg_factory.build(text=text)
     assert type(kg) == KnowledgeGraph
-    breakpoint()
+    assert len( kg.get_triples() ) == 2
     is_consistent = kg.check_consistency()  #TODO:add rules
     assert type(kg.kg_consistent) == kglab.KnowledgeGraph
     kg.apply_reasoner_rules()
