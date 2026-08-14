@@ -8,6 +8,7 @@ dependencies = [
     "clingo>=5.8.1",
     "en-core-web-sm",
     "fpdf>=1.7.2",
+    "kglab>=1.0.1",
     "langchain-huggingface>=1.2.0",
     "langchain-text-splitters>=1.1.0",
     "owlready2>=0.51",
