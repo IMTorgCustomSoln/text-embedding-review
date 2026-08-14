@@ -10,6 +10,7 @@ from src import utils
 import fitz
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
+import triplet_extract
 
 import spacy
 
@@ -176,7 +177,7 @@ class Doc:
         self.available_sections['attachments'] = True
         return page_headers
 
-    def _get_format_section(self):
+    def _get_format_sections(self):
         page_text = self.get_text()  #this or the dict[page] = text???
         text_sections = []
         default = 'section-'
@@ -247,13 +248,24 @@ class Doc:
     def get_text(self, pages=[]):
         #TODO:adapt for page-by-page extract
         all_text = ''
-        if len(page)==0:
+        if len(pages)==0:
             for page, text in self.pages.items():
                 all_text += text
         else:
             for page in pages:
                 all_text += self.pages[page]
         return all_text
+
+    def get_triples(self, pages=[]):
+        """Get subject-verb-object triples."""
+        text = self.get_text(pages)
+        triplets = triplet_extract.extract(text)
+        return triplets
+
+
+
+
+
 
     def to_textfile(self, filepath):
         """Save document text to file."""
