@@ -5,6 +5,7 @@
 
 ```bash
 uv sync
+uv run pytest --collect-only
 uv run pytest tests/test_causal.py
 ```
 
@@ -19,3 +20,5 @@ uv run pytest tests/test_causal.py
   - probably enrichment only
 * apply alignment with multiple kg
   - 2 steps
+...
+* re-model ontology for causal components

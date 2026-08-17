@@ -1,0 +1,13 @@
+{
+    "embeddings": ["nomic-embed-text", "all-minilm"],
+    "test": ["gemma3:270m"],
+    "value": ["phi4-mini:latest","llama3.2:latest"],
+    "value-reasoning": [
+        "phi4-mini-reasoning:latest"
+    ],
+    "best":["phi4-reasoning:latest","gpt-oss:20b"],
+    "best-llm":[
+        "GandalfBaum/llama3.2-claude3.7:latest",
+        "arn:aws:bedrock:us-east-1:95..."
+    ]
+}

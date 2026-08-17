@@ -1,9 +1,11 @@
 {
-    "python.testing.pytestArgs": [
-        "/workspaces/mit-ai-products"
-    ],
     "python.testing.unittestEnabled": false,
     "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": [
+        "."
+    ],
+    "python.testing.pytestPath": ".venv/bin/pytest",
+
     "python-envs.pythonProjects": [],
     "[python]": {
         "editor.defaultFormatter": "ms-python.black-formatter",

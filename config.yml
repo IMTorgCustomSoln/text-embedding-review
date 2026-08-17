@@ -1,0 +1,8 @@
+register_document_id_list:
+- OCC-2025-0174-0001
+
+report_format:
+- type: heading
+  writer: title
+- type: paragraph
+  writer: summary

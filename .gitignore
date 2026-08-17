@@ -1,5 +1,7 @@
 # Custom
 .DS_Store
+modules
+log
 
 
 # Byte-compiled / optimized / DLL files
