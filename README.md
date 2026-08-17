@@ -1,6 +1,9 @@
 
 # World View
 
+Tools to extract, analyze, and compare implicit mental models from text.
+
+
 ## Usage
 
 ```bash
@@ -8,6 +11,7 @@ uv sync
 uv run pytest --collect-only
 uv run pytest tests/test_causal.py
 ```
+
 
 ## TODO
 
