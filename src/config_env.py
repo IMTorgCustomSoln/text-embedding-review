@@ -13,7 +13,7 @@ import os
 
 # configs
 config_path = "./config_output.yml"
-model_path = "./config_models.json"
+model_path = "./config_env.json"
 
 # workspace
 dir_logging = Path("./logs/process.log")
@@ -53,8 +53,9 @@ def load_config(config_path=config_path, model_path=model_path):
             # use safe_load to load the YAML content securely
             config = yaml.safe_load(stream)
         with open(model_path, "r") as f:
-            models = json.load(f)
-        config["model_ids"] = models
+            content = json.load(f)
+        config["model_ids"] = content["models"]
+        config["endpoints"] = content["environ"]["endpoints"]
         return config
     except FileNotFoundError:
         print(f"Error: The configuration file '{config_path}' was not found.")
@@ -71,6 +72,7 @@ def get_environment():
     # load env vars from .env
     load_dotenv()
     assert os.environ["API_DATA_GOV"]
+    assert os.environ["OLLAMA_HOST"]
 
     # load config selections
     config = load_config()

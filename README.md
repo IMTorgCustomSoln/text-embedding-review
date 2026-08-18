@@ -54,6 +54,16 @@ uv run pytest --collect-only
 uv run pytest tests/test_causal.py
 ```
 
+Create a `.env` file with the following and any secrets needed:
+
+```.env
+OLLAMA_HOST="http://ollama:11434"
+```
+
+You can directly pull models with: `curl http://ollama:11434/api/pull -d '{"model": "llama3.2:latest"}'`.
+
+Review `tests/test_ollama.py` for a basic understanding of the endpoint, model configuration.
+
 
 ## TODO
 

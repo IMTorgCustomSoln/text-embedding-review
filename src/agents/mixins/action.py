@@ -10,7 +10,6 @@ from transformers import AutoModelForCausalLM, AutoTokenizer  # , pipeline
 torch.random.manual_seed(0)
 
 import nltk
-
 # nltk.download('punkt')
 
 from langchain_ollama import ChatOllama
@@ -99,6 +98,26 @@ class TextClassifierMixin(ActionMixin):
 
 class LmActionMixin(ActionMixin):
 
+    def _pull_model(self):
+        try:
+            current_digest = ''
+            for progress in ollama.pull(self.model, stream=True):
+                status = progress.get('status', '')
+                digest = progress.get('digest', '')
+                if digest != current_digest:
+                    print(f'\n{status} {digest[:12] if digest else ""}', end='')
+                    current_digest = digest
+                else:
+                    print(".", end="", flush=True)
+            print("\nDownload complete!")
+        except ollama.RequestError as e:
+            raise e
+        
+    def _model_is_available(self):
+        local_models = ollama.list()
+        model_tags = [model['model'] for model in local_models['models']]
+        return self.model in model_tags
+        
     def _chat(self, messages, fix_output=False, think=False, verbose=False):
         """
         Call the ollama.chat and parse out the extraneous
@@ -112,6 +131,18 @@ class LmActionMixin(ActionMixin):
         default_kwargs = {"stream": False}
         default_options = {"think": False, "temperature": 0.0}
         model_map = {
+            "tinyllama:latest": {
+                "tag": "llama",
+                "kwargs": default_kwargs,
+                "options": default_options,
+                "fix_output": self._fix_llama_output,
+            },
+            "llama3.2:latest": {
+                "tag": "llama",
+                "kwargs": default_kwargs,
+                "options": default_options,
+                "fix_output": self._fix_llama_output,
+            },
             "phi4-mini-reasoning:latest": {
                 "tag": "phi",
                 "kwargs": default_kwargs,
@@ -163,6 +194,16 @@ class LmActionMixin(ActionMixin):
         # TODO:run above^^^ in loop while these are False and < max_iterations
         # else: fail with logging
         return response_statement
+
+    def _fix_llama_output(self, response_text):
+        result = ''
+        idx = 1
+        sent_lst = response_text.split('.')
+        while len(result) < 5:
+            final_sent = sent_lst[len(sent_lst)-idx] + result
+            result = final_sent.replace('\n','')
+            idx += 1
+        return result
 
     def _fix_phi_output(self, response_text):
         tag1 = "text\\"
