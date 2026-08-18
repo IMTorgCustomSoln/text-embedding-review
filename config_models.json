@@ -1,6 +1,7 @@
 {
     "embeddings": ["nomic-embed-text", "all-minilm"],
-    "test": ["gemma3:270m"],
+    "test": ["test_model"],
+    "tiny": ["gemma3:270m"],
     "value": ["phi4-mini:latest","llama3.2:latest"],
     "value-reasoning": [
         "phi4-mini-reasoning:latest"

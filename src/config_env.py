@@ -11,10 +11,14 @@ import yaml
 import json
 import os
 
+# configs
+config_path = "./config_output.yml"
+model_path = "./config_models.json"
+
+# workspace
 dir_logging = Path("./logs/process.log")
 dir_intermediate_results = Path("./logs/")
 dir_final_results = Path("./logs/")
-
 
 # logging
 logzero.loglevel(logzero.INFO)
@@ -39,7 +43,7 @@ def load_log_data(save_filepath):
 
 
 # system var
-def load_config(config_path="./config.yml", model_path="./config_models.json"):
+def load_config(config_path=config_path, model_path=model_path):
     """
     Loads configuration from a YAML file.
     """
@@ -73,7 +77,7 @@ def get_environment():
 
     # perform checks
     assert "model_ids" in config.keys()
-    assert len(config['register_document_id_list']) > 0
-    assert len(config['report_format']) > 0
+    assert len(config["register_document_id_list"]) > 0
+    assert len(config["report_format"]) > 0
 
     return config

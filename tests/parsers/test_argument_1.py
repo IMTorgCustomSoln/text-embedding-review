@@ -6,6 +6,7 @@ from src.agents.parsers.argument import ArgumentParser
 from src.doc import Doc
 from src import utils
 from src import config_env
+
 config = config_env.get_environment()
 
 
@@ -29,7 +30,9 @@ message_prompt = {
 
 
 def test_model_logical_consistency():
-    model_id = config["model_ids"]["best-llm"][0]
+    # model_id = config["model_ids"]["best-llm"][0]
+    # model_id = config["model_ids"]["tiny"][0]
+    model_id = config["model_ids"]["test"][0]
     correct_conclusion = (
         "There is a logical contradiction or circular reasoning in these statements."
     )

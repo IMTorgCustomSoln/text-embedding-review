@@ -142,6 +142,9 @@ class LmActionMixin(ActionMixin):
                     print(response_part, end="", flush=True)
                 response_full += response_part
                 response_full.append(response_part)
+        else:
+            if self.model == "test_model":
+                response_fixed = "This is the response from the LM."
             else:
                 llm = ChatOllama(
                     model=self.model,
@@ -156,10 +159,10 @@ class LmActionMixin(ActionMixin):
                     response_fixed = model_map[self.model]["fix_output"](
                         response_full.content
                     )
-            response_statement = self._prepare_output(response_fixed)
-            # TODO:run above^^^ in loop while these are False and < max_iterations
-            # else: fail with logging
-            return response_statement
+        response_statement = self._prepare_output(response_fixed)
+        # TODO:run above^^^ in loop while these are False and < max_iterations
+        # else: fail with logging
+        return response_statement
 
     def _fix_phi_output(self, response_text):
         tag1 = "text\\"

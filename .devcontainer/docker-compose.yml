@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # Python App / Dev Container Service
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      - ..:/workspace:cached
+    depends_on:
+      - ollama
+    tty: true
+    stdin_open: true
+
+  # Ollama Service (CPU Only)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama_cpu
+    ports:
+      - "11435:11434" # Host port 11435 maps to container port 11434
+    environment:
+      - OLLAMA_HOST=0.0.0.0 # Allows Ollama to listen to incoming network bridges
+    volumes:
+      # ─── SHARED HOST BIND MOUNT ───
+      # This stores models in your Mac's user home directory (~/)
+      # Other projects using this same line will share the exact same models
+      - ~/.ollama_docker_share:/root/.ollama
+    restart: unless-stopped

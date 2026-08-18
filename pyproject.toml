@@ -1,5 +1,5 @@
 [project]
-name = "mit-ai-products"
+name = "text-embedding-review"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -39,10 +39,10 @@ dependencies = [
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["/workspaces/text-embedding-review"]
+pythonpath = ["."]
 addopts = [
     "--import-mode=importlib",
-    "--ignore=/workspaces/text-embedding-review/modules/model_ensemble/tests"
+    "--ignore=./modules/model_ensemble/tests"
     ]
 
 [tool.uv.sources]
